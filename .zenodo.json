@@ -1,0 +1,15 @@
+{
+  "title": "Strongly regular graphs on the blocks of 4-designs: srg(1170,350,115,100) and srg(12972,1190,199,100)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Note, graph and code: the blocks of a Steiner system S(4,6,27), adjacent when they meet in 0 or 3 points, form a strongly regular graph with parameters (1170,350,115,100), an open row of Brouwer's table. The proof is a degree-2 harmonic projector argument that works for every 4-design whose intersection numbers lie in two level sets of one of two explicit quadratics; a complete screen of 4-design parameters is included. A second application, the dodecads of the shortened binary QR code of length 47, gives srg(12972,1190,199,100).",
+  "creators": [
+    {"name": "Plummer, Dylan", "affiliation": "Case Western Reserve University School of Medicine, Cleveland, Ohio, USA", "orcid": "0000-0002-8901-5369"}
+  ],
+  "keywords": ["strongly regular graph", "Steiner system", "t-design", "Denniston design", "association scheme", "graph6"],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {"identifier": "10.1112/blms/8.3.263", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.17153238", "relation": "references", "scheme": "doi"}
+  ]
+}

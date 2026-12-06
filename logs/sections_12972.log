@@ -1,0 +1,8 @@
+2 present, 0 absent, n=1012, 1 pin orbits, successful rule counts {}
+2 present, 1 absent, n=792, 1 pin orbits, successful rule counts {}
+2 present, 2 absent, n=616, 34 pin orbits, successful rule counts {}
+2 present, 3 absent, n=476, 330 pin orbits, successful rule counts {}
+3 present, 0 absent, n=220, 1 pin orbits, successful rule counts {(220, 84, 38, 28): 2}
+3 present, 1 absent, n=176, 45 pin orbits, successful rule counts {}
+3 present, 2 absent, n=140, 990 pin orbits, successful rule counts {}
+EXIT 0

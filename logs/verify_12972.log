@@ -1,0 +1,4 @@
+1. 4-(47,12,36): all 178365 four-subsets occur 36 times
+   intersections {0: 2724120, 2: 38954916, 4: 37456650, 6: 4994220}
+2. Theorem 2.2: E1+E2 gamma = 5/2 -> {'v': '12972', 'k': '1190', 'lam': '199', 'mu': '100', 'r': '109', 's': '-10', 'f': '1080', 'g': '11891'}
+3. graph6 matches the rule; A^2 = 1090I + 99A + 100J on all 12972 rows

@@ -1,0 +1,50 @@
+% Figure 1: the quadratic h and its level sets. Blue: adjacent (edge classes), orange: nonadjacent.
+\begin{tikzpicture}[font=\small,
+  ed/.style={circle, fill=pA, draw=white, line width=0.8pt, inner sep=2.6pt},
+  ne/.style={circle, fill=pB, draw=white, line width=0.8pt, inner sep=2.6pt},
+  cnt/.style={font=\scriptsize, text=black!70}]
+% ---------- (a) S(4,6,27): h(j) = C(j,2) - j, x unit 1.25cm, y unit 1.3cm
+\begin{scope}[x=1.25cm, y=1.3cm]
+  \draw[black!35] (-0.3,0) -- (3.4,0);
+  \draw[-{Stealth[length=2mm]}] (-0.3,-1.55) -- (3.5,-1.55) node[right] {$j$};
+  \draw[-{Stealth[length=2mm]}] (-0.3,-1.55) -- (-0.3,0.95) node[left] {$h(j)$};
+  \foreach \x in {0,1,2,3} \draw (\x,-1.55) -- ++(0,-0.06) node[below] {$\x$};
+  \draw (-0.3,0) -- ++(-0.06,0) node[left] {$0$};
+  \draw (-0.3,-1) -- ++(-0.06,0) node[left] {$-1$};
+  \draw[black!35, dashed] (1.5,-1.55) -- (1.5,0.8) node[above, font=\scriptsize, text=black!60] {$j=\gamma+\frac12$};
+  \draw[black!35] (-0.3,-1) -- (3.4,-1);
+  \draw[thick, black!60, domain=-0.25:3.25, samples=60, smooth] plot (\x, {\x*(\x-1)/2 - \x});
+  \node[ed] at (0,0) {}; \node[ed] at (3,0) {};
+  \node[ne] at (1,-1) {}; \node[ne] at (2,-1) {};
+  \node[cnt, above=2pt] at (0,0) {$210$};  \node[cnt, above=2pt] at (3,0) {$140$};
+  \node[cnt, below] at (1,-1.05) {$504$};   \node[cnt, below] at (2,-1.05) {$315$};
+  \node[font=\scriptsize, align=center] at (1.5,-2.35) {$h(j)=\binom j2-j$,\quad $h(6)=9$ on the diagonal};
+  \node[anchor=west, font=\bfseries] at (-0.9,1.55) {(a)};
+  \node[anchor=west] at (-0.4,1.55) {$S(4,6,27)$, $\gamma=c=1$};
+\end{scope}
+% ---------- (b) QR48 residual 4-(47,12,36): h(j) = j(j-6)/2, x unit 0.62cm, y unit 0.325cm
+\begin{scope}[xshift=7.2cm, x=0.62cm, y=0.325cm]
+  \draw[black!35] (-0.6,0) -- (6.6,0);
+  \draw[-{Stealth[length=2mm]}] (-0.6,-6.2) -- (6.9,-6.2) node[right] {$j$};
+  \draw[-{Stealth[length=2mm]}] (-0.6,-6.2) -- (-0.6,3.6) node[left] {$h(j)$};
+  \foreach \x in {0,2,4,6} \draw (\x,-6.2) -- ++(0,-0.24) node[below] {$\x$};
+  \draw (-0.6,0) -- ++(-0.12,0) node[left] {$0$};
+  \draw (-0.6,-4) -- ++(-0.12,0) node[left] {$-4$};
+  \draw[black!35] (-0.6,-4) -- (6.6,-4);
+  \draw[black!35, dashed] (3,-6.2) -- (3,3.0) node[above, font=\scriptsize, text=black!60] {$j=\gamma+\frac12$};
+  \draw[thick, black!60, domain=-0.5:6.5, samples=60, smooth] plot (\x, {\x*(\x-6)/2});
+  \node[ed] at (0,0) {}; \node[ed] at (6,0) {};
+  \node[ne] at (2,-4) {}; \node[ne] at (4,-4) {};
+  \node[cnt, above=2pt] at (0,0) {$420$};  \node[cnt, above=2pt] at (6,0) {$770$};
+  \node[cnt, below] at (2,-4.2) {$6006$};   \node[cnt, below] at (4,-4.2) {$5775$};
+  \node[font=\scriptsize, align=center] at (3,-9.4) {$h(j)=\binom j2-\frac52 j=\frac12j(j-6)$,\quad $h(12)=36$ on the diagonal};
+  \node[anchor=west, font=\bfseries] at (-1.6,5.7) {(b)};
+  \node[anchor=west] at (-0.45,5.7) {$4$-$(47,12,36)$ from $\mathcal Q_{48}$, $\gamma=c'=\frac52$};
+\end{scope}
+% legend
+\begin{scope}[yshift=-3.75cm]
+  \node[ed] (l1) at (3.2,0) {}; \node[anchor=west, font=\scriptsize] at (3.35,0) {adjacent (edge class)};
+  \node[ne] (l2) at (7.0,0) {}; \node[anchor=west, font=\scriptsize] at (7.15,0) {nonadjacent};
+  \node[anchor=west, font=\scriptsize, text=black!70] at (9.6,0) {$n_j$: blocks meeting a fixed block in $j$ points};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+% Figure 2: the three seed blocks in F_27 = F_3^3, point a + b t + c t^2 drawn in layer c, column a, row b.
+\begin{tikzpicture}[font=\small, x=0.42cm, y=0.42cm,
+  pt/.style={circle, fill=black!18, inner sep=1.3pt},
+  b1/.style={circle, fill=pA, draw=white, line width=0.6pt, inner sep=2.7pt},
+  b2/.style={rectangle, fill=pB, draw=white, line width=0.6pt, inner sep=3.0pt},
+  b3/.style={diamond, fill=pC, draw=white, line width=0.6pt, inner sep=2.6pt}]
+% rows: seed s at y-offset; layers c = 0,1,2 at x-offset
+\foreach \s/\yo/\name/\desc in {1/0/{B_1}/{\F_3\cup(t+\F_3)\quad(117)},
+                                2/-5.2/{B_2}/{\F_3\cup\{t^2-1,\,t^2+t,\,t^2-t\}\quad(702)},
+                                3/-10.4/{B_3}/{\{\pm1,\pm t,\pm(t^2-t)\}\quad(351)}} {
+  \node[anchor=east] at (-1.0,\yo-1) {$\name$};
+  \node[anchor=west, font=\scriptsize] at (15.2,\yo-1) {$\desc$};
+  \foreach \c in {0,1,2} {
+    \begin{scope}[shift={(\c*5,\yo)}]
+      \draw[black!25, rounded corners=1pt] (-0.6,0.6) rectangle (2.6,-2.6);
+      \foreach \a in {0,1,2} \foreach \b in {0,1,2} \node[pt] at (\a,-\b) {};
+      \ifnum\s=1 \node[font=\scriptsize, text=black!60] at (1,1.25) {$c=\c$}; \fi
+    \end{scope}
+  }
+}
+% B1 = F3 u (t + F3): (a,0,0), (a,1,0)
+\foreach \a in {0,1,2} { \node[b1] at (\a,0) {}; \node[b1] at (\a,-1) {}; }
+% B2 = F3 u {(2,0,1),(0,1,1),(0,2,1)}
+\foreach \a in {0,1,2} \node[b2] at (\a,-5.2) {};
+\node[b2] at (5+2,-5.2) {}; \node[b2] at (5+0,-5.2-1) {}; \node[b2] at (5+0,-5.2-2) {};
+% B3 = {(1,0,0),(2,0,0),(0,1,0),(0,2,0),(0,2,1),(0,1,2)}
+\node[b3] at (1,-10.4) {}; \node[b3] at (2,-10.4) {}; \node[b3] at (0,-10.4-1) {}; \node[b3] at (0,-10.4-2) {};
+\node[b3] at (5+0,-10.4-2) {}; \node[b3] at (10+0,-10.4-1) {};
+% axis key
+\node[font=\scriptsize, text=black!60, anchor=north west, align=left] at (-0.6,-13.4)
+  {point $a+bt+ct^2$: layer $c$, column $a$, row $b$ (top to bottom $0,1,2$)};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+All 178365 four-subsets have multiplicity 36.
+Intersection 0: 2724120 unordered pairs.
+Intersection 2: 38954916 unordered pairs.
+Intersection 4: 37456650 unordered pairs.
+Intersection 6: 4994220 unordered pairs.
+12972 degrees checked, 7718340 edges, 84129906 unordered pairs checked. SRG(12972,1190,199,100) OK.
+
+real	0m17.660s
+user	0m17.701s
+sys	0m0.032s

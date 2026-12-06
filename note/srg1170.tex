@@ -1,0 +1,256 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+% Okabe--Ito colors used by the figures
+\definecolor{pA}{HTML}{0072B2}\definecolor{pB}{HTML}{E69F00}\definecolor{pC}{HTML}{009E73}\definecolor{pD}{HTML}{CC79A7}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\srg}{srg}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rank}
+
+\title[Strongly regular graphs on the blocks of $4$-designs]{Strongly regular graphs on the blocks of $4$-designs: $\srg(1170,350,115,100)$ and $\srg(12972,1190,199,100)$}
+\author{Dylan Plummer}
+\address{Case Western Reserve University School of Medicine, Cleveland, Ohio, USA}
+\date{6 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+On the $1170$ blocks of a Steiner system $S(4,6,27)$, join two blocks when they meet in $0$ or $3$ points. The result is a strongly regular graph with parameters $(1170,350,115,100)$, a row that Brouwer's table lists as open. Such a design exists: it is the derived design of Denniston's $S(5,7,28)$. The proof uses only the design equations. For blocks meeting in $j$ points, the degree-$2$ harmonic Gram matrix of the design has entries $\binom j2-j+\frac9{13}$, and it is $35$ times an orthogonal projector. The quadratic $\binom j2-j$ is constant on $\{0,3\}$ and on $\{1,2\}$. The same mechanism works for any $4$-design whose intersection numbers lie in two level sets of one of two explicit quadratics. We screen all admissible $4$-design parameters with at most $20\,000$ blocks and find $14$ parameter sets. They include $T(12)$ (from $S(4,5,11)$), the $M_{24}$ graph on $1288$ vertices (from the dodecads), and two known Mathon mergings of Johnson schemes (from the complete designs on $9$ and $11$ points). The only other open row of the table that they reach is $\srg(273,72,21,18)$, and it would need an $S(4,5,15)$, which does not exist. A second screen, without the bound on the number of blocks, covers every $\lambda$ for $v\le300$. It adds two sporadic parameter sets and further members of one infinite parameter family. The cubic analogue for $6$-designs gives nothing up to $100\,000$ blocks. The new graph has automorphism group $A\Gamma L(1,27)$ of order $2106$, with three vertex orbits, and clique number $12$. So it is not vertex-transitive, and it is not the block graph of a Steiner system $S(2,10,325)$. Beyond the table, the screen predicts a $4$-$(47,12,36)$ design with intersection numbers $0,2,4,6$. The weight-$12$ words of the extended binary quadratic-residue code of length $48$ that vanish at one coordinate realize it. Joining them when they meet in $0$ or $6$ points gives an $\srg(12972,1190,199,100)$, whose automorphism group $C_{47}\rtimes C_{23}$ has order $1081$.
+\end{abstract}
+
+\maketitle
+
+\section{The graph}
+
+Brouwer's table \cite{BrTab} lists $\srg(1170,350,115,100)$ and its complement $\srg(1170,819,568,585)$ as open (checked on 6 December 2026). Its only comment is ``$S(2,10,325)$?'': the block graph of a Steiner system $S(2,10,325)$ would have these parameters.
+
+\begin{theorem}\label{thm:main}
+Let $\mathcal D$ be a Steiner system $S(4,6,27)$. On its blocks, join two distinct blocks when they meet in $0$ or $3$ points. The resulting graph is strongly regular with parameters $(1170,350,115,100)$ and eigenvalues $350^1$, $25^{324}$, $(-10)^{845}$.
+\end{theorem}
+
+Denniston \cite{Den} constructed a Steiner system $S(5,7,28)$ with automorphism group $P\Gamma L(2,27)$. Its blocks through a point, with that point deleted, form an $S(4,6,27)$. Only one $S(5,7,28)$ is known \cite{KKW}. Its group is transitive on the $28$ points, so all its derived designs are isomorphic. We call the resulting $S(4,6,27)$ \emph{the known} one. Section~\ref{sec:seed} gives it explicitly.
+
+\begin{corollary}
+There is a strongly regular graph with parameters $(1170,350,115,100)$, and one with parameters $(1170,819,568,585)$.
+\end{corollary}
+
+Section~\ref{sec:general} generalizes the proof to all $4$-designs, Section~\ref{sec:screen} screens all small parameter sets, and Section~\ref{sec:12972} gives a second example beyond the table. Figure~\ref{fig:flow} shows how the results depend on each other.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig_flow.tikz}}
+\caption{How the results depend on each other. Solid boxes are proved in the text, and dashed boxes rest on a computation listed in Section~\ref{sec:verify}. The pink arrow marks the parameter set $4$-$(47,12,36)$ that the screen predicted before the design was identified.}
+\label{fig:flow}
+\end{figure}
+
+\subsection*{Proof of Theorem~\ref{thm:main}}
+We give the proof for a general $4$-$(v,k,\lambda)$ design $\mathcal D$, because Section~\ref{sec:general} uses it. Let $\lambda_i$ be the number of blocks through an $i$-set ($i\le4$), so $b=\lambda_0$ and $r=\lambda_1$. Let $N$ and $M$ be the incidence matrices of blocks against points and against unordered pairs of points, and $D$ that of pairs against points. Write $J$ for all-one matrices and $\mathbf 1$ for all-one vectors. Then
+\[
+D^\top D=(v-2)I+J,\qquad MD=(k-1)N,\qquad N^\top N=(r-\lambda_2)I+\lambda_2J,
+\]
+\[
+M^\top M=s_2I+(\lambda_3-\lambda_4)DD^\top+\lambda_4J,\qquad s_2:=\lambda_2-2\lambda_3+\lambda_4 .
+\]
+For the last identity, the entry of $M^\top M$ at two pairs is $\lambda_2$, $\lambda_3$ or $\lambda_4$ when the pairs are equal, meet in a point, or are disjoint, and $DD^\top$ has entries $2,1,0$ there. Let $P=I-D(D^\top D)^{-1}D^\top$ be the orthogonal projector onto $\ker D^\top$, of rank $m_2:=\binom v2-v$. Since $\mathbf 1=\frac12D\mathbf 1$ lies in the column space of $D$, we get $PM^\top MP=s_2P$. Hence
+\[
+G_2:=MPM^\top\quad\text{satisfies}\quad G_2^2=s_2G_2,\qquad \rk G_2=m_2,\qquad G_2\mathbf 1=0,
+\]
+the last because $M^\top\mathbf 1=\lambda_2\mathbf 1$. Two blocks meeting in $j$ points have row inner products $\binom j2$ in $M$ and $j$ in $N$. With $(D^\top D)^{-1}=\frac1{v-2}\bigl(I-\frac{J}{2v-2}\bigr)$ this gives
+\begin{equation}\label{eq:G2}
+(G_2)_{BC}=\binom j2-c\Bigl(j-\frac{k^2}{2(v-1)}\Bigr),\qquad c:=\frac{(k-1)^2}{v-2}.
+\end{equation}
+For $S(4,6,27)$: $(\lambda_0,\dots,\lambda_4)=(1170,260,50,8,1)$, $s_2=35$, $m_2=324$, $c=1$, and $(G_2)_{BC}=\binom j2-j+\frac9{13}$. Distinct blocks meet in at most $3$ points. The function $\binom j2-j$ is $0$ at $j=0,3$, is $-1$ at $j=1,2$, and is $9$ at $j=6$. Therefore the adjacency matrix of the graph is
+\[
+A=G_2-10I+\tfrac4{13}J .
+\]
+Its row sums are $-10+\frac4{13}\cdot1170=350$, and on $\mathbf 1^\perp$ its eigenvalues are $35-10=25$ (multiplicity $324$) and $-10$ (multiplicity $845$). A regular graph with exactly two eigenvalues on $\mathbf 1^\perp$ is strongly regular, here with $\mu=k+rs=100$ and $\lambda=\mu+r+s=115$. \qed
+
+\smallskip
+For a fixed block, the numbers of blocks meeting it in $0,1,2,3$ points are $210,504,315,140$, so the degree is $210+140=350$. The numbers of unordered vertex pairs at intersection $0,1,2,3$ are $122\,850$, $294\,840$, $184\,275$ and $81\,900$.
+
+\section{The general statement}\label{sec:general}
+
+The proof uses two facts: the block-by-block matrix $G_2$ is a multiple of a projector, and its entries depend only on the intersection size through a quadratic. Both facts hold for every $4$-design, and there is a second projector of the same kind.
+
+\begin{lemma}\label{lem:proj}
+Let $\mathcal D$ be a $4$-$(v,k,\lambda)$ design and let $G_1:=N(I-\frac1vJ)N^\top$, so that $(G_1)_{BC}=j-\frac{k^2}{v}$. Then $G_1^2=s_1G_1$ with $s_1:=r-\lambda_2$, $\rk G_1=v-1$, $G_1\mathbf 1=0$, and $G_1G_2=0$.
+\end{lemma}
+\begin{proof}
+The first three statements follow from $N^\top N=s_1I+\lambda_2J$ and $N^\top\mathbf 1=r\mathbf 1$. For the last one, $N^\top M=\lambda_3J+(\lambda_2-\lambda_3)D^\top$: a point lies in $\lambda_2$ blocks with a pair containing it, and in $\lambda_3$ blocks with a pair not containing it. So $(I-\frac1vJ)N^\top MP=(I-\frac1vJ)\lambda_3JP=0$, because $JP=0$.
+\end{proof}
+
+So $G_2/s_2$ and $(G_1/s_1)+(G_2/s_2)$ are orthogonal projectors annihilating $\mathbf 1$, of ranks $m_2=\binom v2-v$ and $m_{12}:=\binom v2-1$. Their entries are quadratics in $j$. Up to a positive factor and an additive constant, they are
+\[
+h_c(j)=\binom j2-c\,j\qquad\text{and}\qquad h_{c'}(j)=\binom j2-c'j,\quad c'=c-\frac{s_2}{s_1}.
+\]
+The integer level sets of $h_\gamma$ are the pairs $\{a,\,2\gamma+1-a\}$, together with the singletons $\{a\}$ where $2\gamma+1-a\notin\mathbb Z$ or $a=\gamma+\frac12$.
+
+\begin{theorem}\label{thm:general}
+Let $\mathcal D$ be a $4$-$(v,k,\lambda)$ design with $b$ blocks, and let $\gamma\in\{c,c'\}$. Suppose the intersection sizes of distinct blocks lie in $S_1\sqcup S_2$, both classes actually occurring as intersection sizes, where $h_\gamma$ takes the constant value $y_1$ on $S_1$ and $y_2\neq y_1$ on $S_2$. Then ``meeting in a size from $S_1$'' is a strongly regular graph. With $\Delta=y_1-y_2$, $e=h_\gamma(k)-y_2$, and $(s,m)=(s_2,m_2)$ for $\gamma=c$ or $(s_2,m_{12})$ for $\gamma=c'$, its eigenvalues on $\mathbf 1^\perp$ are $(s-e)/\Delta$ with multiplicity $m$ and $-e/\Delta$ with multiplicity $b-1-m$.
+\end{theorem}
+\begin{proof}
+Let $G=G_2$ for $\gamma=c$, or $G=(s_2/s_1)G_1+G_2$ for $\gamma=c'$. Then $G^2=s_2G$, $\rk G=m$, $G\mathbf 1=0$, and $G_{BC}=h_\gamma(j)+\kappa$ for a constant $\kappa$. Hence $G=\Delta A+y_2(J-I)+h_\gamma(k)I+\kappa J$. Solving for $A$ gives a combination of $I$, $J$ and a multiple of a projector annihilating $\mathbf 1$. So $A$ is regular with the stated two eigenvalues on $\mathbf 1^\perp$.
+\end{proof}
+
+Figure~\ref{fig:levels} shows the two examples of this paper: the quadratic, its level sets, and the intersection distribution of a block.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig_levels.tikz}}
+\caption{The quadratic $h_\gamma$ at the intersection numbers of the two designs. Its integer level sets are pairs symmetric about $\gamma+\frac12$ (dashed). Blue intersection sizes give edges and orange ones non-edges. The numbers are the counts $n_j$ of blocks meeting a fixed block in $j$ points, so the degrees are $210+140=350$ and $420+770=1190$. (a) The $S(4,6,27)$ of Theorem~\ref{thm:main}, with the projector $G_2$. (b) The residual $4$-$(47,12,36)$ of the dodecads of $\mathcal Q_{48}$ (Theorem~\ref{thm:12972}), with $G_1/s_1+G_2/s_2$.}
+\label{fig:levels}
+\end{figure}
+
+For a $2$-design only $G_1$ is available. Its entries are linear in $j$, so Theorem~\ref{thm:general} reduces to the classical statement that quasi-symmetric designs have strongly regular block graphs \cite{GS}. With $t\ge4$, the quadratic $G_2$ and the combination $G_1/s_1+G_2/s_2$ allow up to four intersection numbers, in two pairs symmetric about $\gamma+\frac12$. In $S(4,6,27)$ there are four intersection numbers and $t=4$. That is short of Delsarte's condition $t\ge2s-2=6$, which would force an association scheme \cite{Del}. Indeed, the four intersection relations of the known $S(4,6,27)$ do not form a $4$-class association scheme, and neither does either of the $3$-class refinements of the graph ($\{0,3\},\{1\},\{2\}$ and $\{0\},\{3\},\{1,2\}$). The strongly regular graph is the only scheme among the mergings.
+
+\begin{remark}[higher degree]
+Both projectors are instances of a general fact \cite{Del78}. Let $E_l$ be the primitive idempotents of the Johnson scheme $J(v,k)$ and $X$ a $t$-design. If $l+m\le t$, then $(E_l)_X(E_m)_X=\delta_{lm}\frac{b}{\binom vk}(E_l)_X$. The reason is that $D\mapsto E_l(B,D)E_m(D,C)$ is a function of degree at most $l+m$ on $k$-sets, and a $t$-design averages such functions exactly. So for a $6$-design every nonempty $L\subseteq\{1,2,3\}$ gives a multiple of a projector, with entries proportional to $\sum_{l\in L}Q_l(j)$, a polynomial of degree $\max L$ in $j$. Here $Q_l$ is the Hahn polynomial, $Q_l(j)=m_l\,E_{k-j}(l)/v_{k-j}$, where $m_l=\binom vl-\binom v{l-1}$, $v_i=\binom ki\binom{v-k}i$, and $E_i(l)=\sum_h(-1)^h\binom lh\binom{k-l}{i-h}\binom{v-k-l}{i-h}$ is the Eberlein polynomial, the eigenvalue of the distance-$i$ relation on the $l$-th eigenspace. The analogue of Theorem~\ref{thm:general} then allows level sets of a cubic.
+\end{remark}
+
+\section{Screen of all small parameters}\label{sec:screen}
+
+For a $4$-design and a set $S$ of off-diagonal intersection numbers with $|S|\le4$, the intersection distribution $(n_j)_{j\in S}$ of a block is determined by
+\[
+\sum_{j\in S}\binom ji\,n_j=\binom ki(\lambda_i-1)\qquad(0\le i\le4),
+\]
+and it must be a vector of positive integers. The program \texttt{code/screen\_params.py} runs over all admissible $4$-$(v,k,\lambda)$ parameters with $4\le k$, $2k\le v$ and $b\le20\,000$ ($k=4$ is the complete design). This range is complete, because $b\ge\binom v2$ forces $v\le200$ \cite{RCW}. For each $\gamma\in\{c,c'\}$ and each pair of level sets of $h_\gamma$, it solves this system exactly and keeps the cases where the graph parameters are integral and feasible. Taking complements of designs gives nothing new, so $2k\le v$ is no restriction. A second program, \texttt{code/screen\_general.py}, uses the Hahn polynomials and all sets $L$ of idempotents in place of the explicit formulas. It returns exactly the same $14$ rows (Table~\ref{tab:screen}). For $6$-designs ($6\le k$) it checks $724$ parameter sets up to $b\le100\,000$ and finds nothing.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrclll@{}}
+\toprule
+$v$ & $k$ & $\lambda$ & $b$ & projector & $S_1\,/\,S_2$ & graph & design \\
+\midrule
+9 & 4 & 1 & 126 & $G_1{+}G_2$ & $\{0,3\}/\{1,2\}$ & $(126,25,8,4)$ known & complete design: Mathon \\
+11 & 4 & 1 & 330 & $G_2$ & $\{0,3\}/\{1,2\}$ & $(330,63,24,9)$ known & complete design: Mathon \\
+11 & 5 & 1 & 66 & $G_1{+}G_2$ & $\{2\}/\{1,3\}$ & $(66,20,10,4)$ known & $S(4,5,11)$: $T(12)$ \\
+15 & 5 & 1 & 273 & $G_1{+}G_2$ & $\{0,3\}/\{1,2\}$ & $(273,72,21,18)$ \emph{open} & $S(4,5,15)$ does not exist \cite{MH} \\
+23 & 11 & 48 & 1288 & $G_1{+}G_2$ & $\{3,7\}/\{5\}$ & $(1288,495,206,180)$ known & dodecads at a point: $M_{24}$ \\
+27 & 6 & 1 & 1170 & $G_2$ & $\{0,3\}/\{1,2\}$ & $(1170,350,115,100)$ \emph{open} & $S(4,6,27)$ exists \cite{Den} \\
+31 & 15 & 39 & 899 & $G_1{+}G_2$ & $\{5,9\}/\{7\}$ & $(899,448,222,224)$ known & unknown to us \\
+71 & 35 & 264 & 4899 & $G_1{+}G_2$ & $\{14,20\}/\{17\}$ & $(4899,2448,1222,1224)$ & unknown to us \\
+127 & 63 & 915 & 15875 & $G_1{+}G_2$ & $\{27,35\}/\{31\}$ & $(15875,7936,3966,3968)$ & unknown to us \\
+42 & 14 & 55 & 6150 & $G_1{+}G_2$ & $\{2,7\}/\{4,5\}$ & $(6150,1935,660,585)$ & unknown to us \\
+47 & 12 & 36 & 12972 & $G_1{+}G_2$ & $\{0,6\}/\{2,4\}$ & $(12972,1190,199,100)$ & QR$_{48}$ dodecads: Section~\ref{sec:12972} \\
+52 & 16 & 52 & 7735 & $G_2$ & $\{2,8\}/\{4,6\}$ & $(7735,1350,285,225)$ & unknown to us \\
+53 & 26 & 460 & 9010 & $G_1{+}G_2$ & $\{8,17\}/\{11,14\}$ & $(9010,585,80,35)$ & unknown to us \\
+55 & 15 & 42 & 10494 & $G_1{+}G_2$ & $\{1,7\}/\{3,5\}$ & $(10494,1575,300,225)$ & unknown to us \\
+\bottomrule
+\end{tabular}
+\caption{All degree-$2$ harmonic graphs of $4$-designs with $b\le20\,000$ blocks and at least three intersection numbers (\texttt{logs/screen\_v400\_b20000.tsv}). ``Open'' and ``known'' refer to Brouwer's table, which stops at $1300$ vertices. The design column says whether a $4$-design with these parameters and \emph{exactly} these intersection numbers is known.}
+\label{tab:screen}
+\end{table}
+
+Some remarks on the table.
+\begin{itemize}
+\item The known graphs serve as controls. The two complete designs give the mergings ``distance $1$ or $4$'' of the Johnson schemes $J(9,4)$ and $J(11,4)$ found by Mathon (see \cite{BrTab}). The blocks of $S(4,5,11)$ meeting in $2$ points give $T(12)$. The dodecads of the extended Golay code through a fixed point, adjacent when they meet in $3$ or $7$ further points, are the $M_{24}$ graph on the $1288$ complementary pairs of dodecads \cite{BVM}. In \texttt{code/known\_designs.py} both are rebuilt from the designs and tested directly.
+\item In Brouwer's range the method reaches two open rows. One is $1170$, settled here. The other, $273$, needs an $S(4,5,15)$, which does not exist \cite{MH}. So the method gives nothing for the row $\srg(273,72,21,18)$.
+\item The rows with $v=31,71,127$ belong to a family indexed by even $m\ge4$: $v=2m^2-1$, $k=m^2-1$, $b=v(v-2)$, intersection numbers $\frac{m^2-2}2+\{-\frac m2,0,\frac m2\}$, and eigenvalues $m^2-2$ and $-m^2$. These are the parameters of descendants of regular two-graphs on $(2m^2-2)^2$ points. We do not know whether $4$-designs with these intersection numbers exist.
+\end{itemize}
+
+\emph{All $\lambda$.} The level sets of $h_\gamma$ do not depend on $\lambda$, because $s_2/s_1$ does not. For a candidate set $S$, the five design equations are therefore linear in $(n_j)_{j\in S}$ and $\lambda$ together, and they determine $\lambda$. The program \texttt{code/screen\_all\_lambda.py} uses this to screen every $\lambda$ for $v\le300$, with no bound on $b$. Compared with Table~\ref{tab:screen}, it finds only four more parameter sets:
+\begin{itemize}
+\item a $4$-$(47,23,4725)$ design with intersection numbers $\{8,14\}/\{11\}$ and $b=95\,175$, giving $\srg(95175,32384,11908,10560)$;
+\item a $4$-$(191,95,404271)$ design with $\{41,53\}/\{47\}$ and $b=6\,822\,711$;
+\item the members $m=10,12$ of the family above, with $v=199$ and $v=287$.
+\end{itemize}
+None of these designs is known to us. Among all parameter sets found, the designs we can exhibit are those behind $126$, $330$, $66$, $1170$, $1288$ and $12972$.
+
+We also tested actual designs directly, without the theory. For every Steiner $5$-design in the dataset of Kiermaier, Krčadinac and Wassermann \cite{KKW,KKWdata} with at most $8000$ blocks, and for its derived design at a point, we tried every split of the intersection numbers into two classes. These are $S(5,6,12)$, the three $S(5,6,24)$, $S(5,8,24)$ and $S(5,7,28)$. The only strongly regular splits are the predicted ones: $T(12)$ from $S(4,5,11)$, the quasi-symmetric $\srg(253,112,36,60)$ from $S(4,7,23)$, and Theorem~\ref{thm:main} from $S(4,6,27)$. The log is \texttt{logs/known\_designs.log}. The larger designs of the dataset are covered by the screens instead: $S(5,6,36)$ (as a $4$-$(36,6,16)$) and its derived $S(4,5,35)$ with $10\,472$ blocks, and the derived $S(4,5,47)$ of $S(5,6,48)$ with $35\,673$ blocks, which only the all-$\lambda$ screen reaches. None of them can give a strongly regular split.
+
+\section{The known \texorpdfstring{$S(4,6,27)$}{S(4,6,27)} and properties of the graph}\label{sec:seed}
+
+Let $F=\F_3[t]/(t^3-t-1)$, and let $\mathcal D$ consist of all distinct images under $x\mapsto ax+b$ ($a\in F^\times$, $b\in F$) of
+\[
+B_1=\F_3\cup(t+\F_3),\qquad B_2=\F_3\cup\{t^2-1,\,t^2+t,\,t^2-t\},\qquad B_3=\{\pm1,\pm t,\pm(t^2-t)\}.
+\]
+Figure~\ref{fig:seeds} shows them in coordinates. The three orbits have sizes $117$, $702$ and $351$, and together they cover each of the $17\,550$ four-subsets of $F$ exactly once. The block file in \texttt{data/} encodes $a+bt+ct^2$ as $a+3b+9c$. Under the point map recorded in \texttt{code/check\_kkw.py}, $\mathcal D$ is block for block the derived design at point $28$ of the $S(5,7,28)$ in \cite{KKWdata}.
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_seeds.tikz}
+\caption{The three seed blocks in $F=\F_3[t]/(t^3-t-1)$, drawn in coordinates $a+bt+ct^2$ with $a,b,c\in\{0,1,2\}$. Each block has six points. In parentheses are the sizes of their orbits under $x\mapsto ax+b$, which together give the $1170$ blocks of the $S(4,6,27)$. $B_1$ is two parallel lines of the plane $c=0$.}
+\label{fig:seeds}
+\end{figure}
+
+The graph $\Gamma$ of Theorem~\ref{thm:main} on this design has the following properties. Each was computed by the program named in parentheses.
+\begin{itemize}
+\item $|\Aut\Gamma|=2106=|A\Gamma L(1,27)|$, which is the automorphism group of $\mathcal D$ (the point stabilizer in $P\Gamma L(2,27)$). The vertex orbits are the three block orbits, of sizes $117$, $351$ and $702$, so $\Gamma$ is not vertex-transitive (bliss via igraph, \texttt{invariants.py}).
+\item The clique number is $12$, far below the Delsarte bound $1-k/s=36$. So $\Gamma$ has no Delsarte cliques, it is not geometric, and in particular it is not the block graph of an $S(2,10,325)$. The local graph is $115$-regular with clique number $11$.
+\item $\rk_5(A+10I)=\rk_7(A+10I)=325$. The primes $5$ and $7$ are those dividing $r-s=35$.
+\item A randomized hashing search for Godsil--McKay switching sets of size $4$ found none (\texttt{gm4.py}, four rounds, $60$ random coordinates per round). The same detector finds all $784$ such sets in the $8\times8$ rook's graph, as an exhaustive search confirms (\texttt{gm4.py --rook-control}).
+\end{itemize}
+
+Any other $S(4,6,27)$ would also give an $\srg(1170,350,115,100)$ by Theorem~\ref{thm:main}, possibly a non-isomorphic one. We do not know whether $S(4,6,27)$ is unique.
+
+\section{A second example beyond the table: \texorpdfstring{$\srg(12972,1190,199,100)$}{srg(12972,1190,199,100)}}\label{sec:12972}
+
+Table~\ref{tab:screen} predicts a $4$-$(47,12,36)$ design with intersection numbers $0,2,4,6$. The extended binary quadratic-residue code $\mathcal Q_{48}$ is a doubly-even self-dual $[48,24,12]$ code. By the Assmus--Mattson theorem \cite{AM}, the supports of its $17\,296$ words of weight $12$ form a $5$-$(48,12,8)$ design. Its residual design at the coordinate $\infty$ consists of the $12\,972$ dodecads avoiding $\infty$. On the remaining $47$ points this is a $4$-$(47,12,36)$ design: a $4$-set lies in $44$ dodecads, and $8$ of these contain $\infty$. Two distinct dodecads meet in an even number of points, because the code is self-orthogonal, and in at most $6$, because the minimum distance is $12$. So the intersection numbers are $0,2,4,6$.
+
+\begin{theorem}\label{thm:12972}
+Let $\mathcal R$ be any $4$-$(47,12,36)$ design in which distinct blocks meet in $0$, $2$, $4$ or $6$ points, for example the residual of the dodecad design of $\mathcal Q_{48}$. On its blocks, join two blocks when they meet in $0$ or $6$ points. The resulting graph is strongly regular with parameters $(12972,1190,199,100)$ and eigenvalues $1190^1$, $109^{1080}$, $(-10)^{11891}$.
+\end{theorem}
+\begin{proof}
+We have $(\lambda_0,\dots,\lambda_4)=(12972,3312,792,176,36)$, so $s_1=2520$, $s_2=476$, $c=\frac{121}{45}$ and $c'=c-\frac{s_2}{s_1}=\frac52$. Then $h_{c'}(j)=\binom j2-\frac52j=\frac12j(j-6)$ is $0$ on $\{0,6\}$ and $-4$ on $\{2,4\}$. Apply Theorem~\ref{thm:general} with $\Delta=4$, $e=h_{c'}(12)+4=40$, $s=476$ and $m=\binom{47}2-1=1080$.
+\end{proof}
+
+A block meets $420$, $6006$, $5775$ and $770$ other blocks in $0$, $2$, $4$ and $6$ points. We checked the resulting graph $\Gamma_{48}$ directly in three independent ways: the C++ verifier \texttt{verify\_12972.cpp} (all $84\,129\,906$ pairs), our NumPy check of $A^2=1090I+99A+100J$, and the design and intersection counts behind Theorem~\ref{thm:12972} (\texttt{verify\_12972.py}).
+
+\smallskip\noindent\emph{Properties.}
+\begin{itemize}
+\item The square multipliers and translations of $\F_{47}$ preserve the code and the rule. They form $H=C_{47}\rtimes C_{23}$, of order $1081$, which acts semiregularly with $12$ orbits. $H$ is the full automorphism group. The program \texttt{cliques\_12972.py} certifies this: refining by four-clique counts and adjacencies leaves trivial vertex stabilizers. bliss gives the same order, $|\Aut\Gamma_{48}|=1081$ (\texttt{aut\_12972.py}).
+\item The clique number is $21$, computed exactly in the local graphs of the $12$ orbit representatives. These parameters are also those of the block graph of an $S(2,10,1081)$, which would have cliques of size $120$. So $\Gamma_{48}$ is not geometric.
+\item Sections of the $5$-design give smaller vertex sets. We took the blocks with prescribed values on at most five coordinates and tried every adjacency rule given by the intersection size. The program \texttt{sections\_12972.py} covers all such sections with between $88$ and $1300$ vertices, up to the symmetry used. The only strongly regular graph among them is the known $\srg(220,84,38,28)$, on the blocks through three points. Its design is the quasi-symmetric $2$-$(45,9,8)$ design of Tonchev, characterized by Harada, Munemasa and Tonchev \cite{HMT}.
+\end{itemize}
+
+Both new graphs have smallest eigenvalue $-10$ and the parameters of the block graph of a Steiner system $S(2,10,V)$, with $V=325$ and $V=1081$. In such a block graph the blocks through a point form a clique of size $(V-1)/9$, which is $36$ and $120$. The clique numbers $12$ and $21$ are far below these, so neither graph is geometric.
+
+\section{Verification}\label{sec:verify}
+
+The repository contains the graph in graph6 format, its complement, the block list, and the programs.
+\begin{itemize}
+\item \texttt{code/construct.py} (standard library) builds the design from the three seeds and writes the files.
+\item \texttt{code/verify.py} checks the design, the edge rule and $A^2=250I+15A+100J$.
+\item \texttt{code/verify\_harmonic.py} checks the proof itself in exact integer arithmetic: $T=13G_2$ satisfies $T^2=455\,T$ and $T\mathbf 1=0$, and $13A=T-130I+4J$.
+\end{itemize}
+For Section~\ref{sec:12972}, \texttt{code/construct\_12972.py} (standard library) enumerates the shortened code, and the two verifiers and the structure programs named above check the result. The default run of \texttt{verify\_all.sh} takes about five minutes and reproduces the all-$\lambda$ screen up to $v\le150$. With \texttt{SLOW=1} it adds the structure checks and the screen up to $v\le300$ (about half an hour), and with \texttt{KKW=}\emph{dir} the tests on the designs of \cite{KKWdata}.
+
+
+
+\subsection*{Use of AI}
+AI assistants were used for the search and verification programs and for a first draft of the text. GPT~6.2 Astra found both constructions and their first proofs; the second one followed the parameter screen of Section~\ref{sec:screen}. Claude Opus~5.5 checked them in a separate session, extended them to the general statement and the screens, and drafted this note. The author has verified and finalized all results and text.
+
+\begin{thebibliography}{99}
+\bibitem{AM} E.~F.~Assmus, Jr. and H.~F.~Mattson, Jr., New $5$-designs, \emph{J. Combin. Theory} 6 (1969) 122--151, \href{https://doi.org/10.1016/S0021-9800(69)80115-8}{doi:10.1016/S0021-9800(69)80115-8}.
+\bibitem{BrTab} A.~E.~Brouwer, Parameters of strongly regular graphs, \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html} (accessed 6 December 2026).
+\bibitem{BVM} A.~E.~Brouwer and H.~Van Maldeghem, \emph{Strongly Regular Graphs}, Cambridge University Press, 2022.
+\bibitem{Del} P.~Delsarte, An algebraic approach to the association schemes of coding theory, \emph{Philips Res. Rep. Suppl.} 10 (1973).
+\bibitem{Del78} P.~Delsarte, Hahn polynomials, discrete harmonics, and $t$-designs, \emph{SIAM J. Appl. Math.} 34 (1978) 157--166.
+\bibitem{Den} R.~H.~F.~Denniston, Some new $5$-designs, \emph{Bull. London Math. Soc.} 8 (1976) 263--267, \href{https://doi.org/10.1112/blms/8.3.263}{doi:10.1112/blms/8.3.263}.
+\bibitem{GS} J.-M.~Goethals and J.~J.~Seidel, Strongly regular graphs derived from combinatorial designs, \emph{Canad. J. Math.} 22 (1970) 597--614.
+\bibitem{HMT} M.~Harada, A.~Munemasa and V.~D.~Tonchev, A characterization of designs related to an extremal doubly-even self-dual code of length $48$, \emph{Ann. Comb.} 9 (2005) 189--198.
+\bibitem{KKW} M.~Kiermaier, V.~Krčadinac and A.~Wassermann, Steiner $3$-designs as extensions, \emph{Des. Codes Cryptogr.} (2026), \href{https://doi.org/10.1007/s10623-026-01888-w}{doi:10.1007/s10623-026-01888-w}; arXiv:2509.23483.
+\bibitem{KKWdata} M.~Kiermaier, V.~Krčadinac and A.~Wassermann, Small Steiner $3$-designs (dataset), Zenodo, \href{https://doi.org/10.5281/zenodo.17153238}{doi:10.5281/zenodo.17153238}.
+\bibitem{MH} N.~S.~Mendelsohn and S.~H.~Y.~Hung, On the Steiner systems $S(3,4,14)$ and $S(4,5,15)$, \emph{Utilitas Math.} 1 (1972) 5--95.
+\bibitem{RCW} D.~K.~Ray-Chaudhuri and R.~M.~Wilson, On $t$-designs, \emph{Osaka J. Math.} 12 (1975) 737--744.
+\end{thebibliography}
+
+\end{document}

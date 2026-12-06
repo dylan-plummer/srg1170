@@ -1,0 +1,104 @@
+== checksums
+graphs/srg1170_350_115_100.g6: OK
+graphs/srg1170_819_568_585.g6: OK
+graphs/srg12972_1190_199_100.g6.gz: OK
+data/steiner_4_6_27.blocks: OK
+data/qr47_dodecads.blocks: OK
+== rebuild from the three seed orbits (standard library) and compare byte for byte
+== design, edge rule, A^2 identity
+All 27 subsets of size 1 occur 260 times.
+All 351 subsets of size 2 occur 50 times.
+All 2925 subsets of size 3 occur 8 times.
+All 17550 subsets of size 4 occur 1 times.
+All 1170 vertices have degree 350. The graph6 edges match the block rule.
+Intersection 0: 122850 unordered pairs, 115 common neighbors each.
+Intersection 1: 294840 unordered pairs, 100 common neighbors each.
+Intersection 2: 184275 unordered pairs, 100 common neighbors each.
+Intersection 3: 81900 unordered pairs, 115 common neighbors each.
+Edges: 204750. All 683865 unordered pairs checked.
+131a1a57d4e2f2758796d0e8839bef7f502bce569589519e774e7c160fbe7e16 steiner_4_6_27.blocks
+3663debd93f7b825efb5ee59680322d665dfb7b52faa83f666ec9e880b175cc4 srg1170_350_115_100.g6
+== the proof in exact integer arithmetic (13 G_2 projector), complement file
+1. 4-(27,6,1): all 17550 four-subsets covered exactly once
+2. T = 13Q: T^2 = 455 T, T1 = 0, rank Q = tr(Q)/35 = 324
+3. 13A = T - 130I + 4J
+4. A^2 = 250I + 15A + 100J; complement srg(1170,819,568,585); both graph6 files match
+== parameter screens (4-designs, b <= 20000; 6-designs, b <= 100000)
+screens reproduce logs/
+== all-lambda screen, v <= 150
+all-lambda screen reproduces logs/
+== srg(12972,1190,199,100): rebuild from the shortened QR code, independent checks
+All 178365 four-subsets have multiplicity 36.
+Intersection 0: 2724120 unordered pairs.
+Intersection 2: 38954916 unordered pairs.
+Intersection 4: 37456650 unordered pairs.
+Intersection 6: 4994220 unordered pairs.
+12972 degrees checked, 7718340 edges, 84129906 unordered pairs checked. SRG(12972,1190,199,100) OK.
+1. 4-(47,12,36): all 178365 four-subsets occur 36 times
+   intersections {0: 2724120, 2: 38954916, 4: 37456650, 6: 4994220}
+2. Theorem 2.2: E1+E2 gamma = 5/2 -> {'v': '12972', 'k': '1190', 'lam': '199', 'mu': '100', 'r': '109', 's': '-10', 'f': '1080', 'g': '11891'}
+3. graph6 matches the rule; A^2 = 1090I + 99A + 100J on all 12972 rows
+== slow structure checks (cliques, stabilizer certificate, bliss, sections)
+n=1170 vertex=0 orbit=117 clique bound=41 four-cliques=278483 exact=12
+n=1170 vertex=2 orbit=702 clique bound=40 four-cliques=279079 exact=12
+n=1170 vertex=9 orbit=351 clique bound=39 four-cliques=279201 exact=12
+n=12972 vertex=0 orbit=1081 clique bound=72 four-cliques=2265898 exact=21
+n=12972 vertex=4 orbit=1081 clique bound=70 four-cliques=2280158 exact=21
+n=12972 vertex=5 orbit=1081 clique bound=68 four-cliques=2280372 exact=21
+n=12972 vertex=6 orbit=1081 clique bound=69 four-cliques=2265250 exact=21
+n=12972 vertex=9 orbit=1081 clique bound=70 four-cliques=2265780 exact=21
+n=12972 vertex=11 orbit=1081 clique bound=70 four-cliques=2280518 exact=21
+n=12972 vertex=15 orbit=1081 clique bound=69 four-cliques=2268300 exact=21
+n=12972 vertex=21 orbit=1081 clique bound=68 four-cliques=2265620 exact=21
+n=12972 vertex=25 orbit=1081 clique bound=69 four-cliques=2266134 exact=21
+n=12972 vertex=32 orbit=1081 clique bound=70 four-cliques=2265830 exact=21
+n=12972 vertex=37 orbit=1081 clique bound=69 four-cliques=2267652 exact=21
+n=12972 vertex=57 orbit=1081 clique bound=71 four-cliques=2267804 exact=21
+Rooted refinement: 25 classes, then 12432 (11892 singletons), then 12972.
+|Aut| = 1081 (79 s, bliss)
+2 present, 0 absent, n=1012, 1 pin orbits, successful rule counts {}
+2 present, 1 absent, n=792, 1 pin orbits, successful rule counts {}
+2 present, 2 absent, n=616, 34 pin orbits, successful rule counts {}
+2 present, 3 absent, n=476, 330 pin orbits, successful rule counts {}
+3 present, 0 absent, n=220, 1 pin orbits, successful rule counts {(220, 84, 38, 28): 2}
+3 present, 1 absent, n=176, 45 pin orbits, successful rule counts {}
+3 present, 2 absent, n=140, 990 pin orbits, successful rule counts {}
+round 0 switching sets so far 784
+round 1 switching sets so far 784
+round 2 switching sets so far 784
+round 3 switching sets so far 784
+rook 8x8: detector 784, exhaustive 784, equal: True
+round 0 switching sets so far 0
+round 1 switching sets so far 0
+round 2 switching sets so far 0
+round 3 switching sets so far 0
+original |Aut| 2106
+0 switching sets (0 change the graph); 1 isomorphism classes incl. original
+|Aut| of classes: [2106]
+all-lambda screen v <= 300 reproduces logs/
+== controls: Golay dodecads (M24 graph) and this design
+5-24-12-48 dodecads: v=24 b=2576 intersections [0, 4, 6, 8]: {0} -> srg('trivial', 2576, 1, 0, 0)
+5-24-12-48 dodecads derived@0: v=23 b=1288 intersections [3, 5, 7]: {3, 7} -> srg(1288, 495, 206, 180)
+4-27-6-1 (this repo): v=27 b=1170 intersections [0, 1, 2, 3]: {0, 3} -> srg(1170, 350, 115, 100)
+== known Steiner 5-designs and the published S(5,7,28)
+5-12-6-1#1: v=12 b=132 intersections [0, 2, 3, 4]: {0} -> srg('trivial', 132, 1, 0, 0)
+5-12-6-1#1 derived@1: v=11 b=66 intersections [1, 2, 3]: {1, 3} -> srg(66, 45, 28, 36)
+5-24-6-1#1: v=24 b=7084 intersections [0, 1, 2, 3, 4]: no srg split
+5-24-6-1#1 derived@1: v=23 b=1771 intersections [0, 1, 2, 3]: no srg split
+5-24-6-1#2: v=24 b=7084 intersections [0, 1, 2, 3, 4]: no srg split
+5-24-6-1#2 derived@1: v=23 b=1771 intersections [0, 1, 2, 3]: no srg split
+5-24-6-1#3: v=24 b=7084 intersections [0, 1, 2, 3, 4]: no srg split
+5-24-6-1#3 derived@1: v=23 b=1771 intersections [0, 1, 2, 3]: no srg split
+5-24-8-1#1: v=24 b=759 intersections [0, 2, 4]: no srg split
+5-24-8-1#1 derived@1: v=23 b=253 intersections [1, 3]: {1} -> srg(253, 112, 36, 60)
+5-28-7-1#1: v=28 b=4680 intersections [0, 1, 2, 3, 4]: no srg split
+5-28-7-1#1 derived@1: v=27 b=1170 intersections [0, 1, 2, 3]: {0, 3} -> srg(1170, 350, 115, 100)
+5-36-6-1#1: b=62832 skipped (dense test limit 8000)
+5-36-6-1#1 derived@1: b=10472 skipped (dense test limit 8000)
+5-24-12-48 dodecads: v=24 b=2576 intersections [0, 4, 6, 8]: {0} -> srg('trivial', 2576, 1, 0, 0)
+5-24-12-48 dodecads derived@0: v=23 b=1288 intersections [3, 5, 7]: {3, 7} -> srg(1288, 495, 206, 180)
+4-27-6-1 (this repo): v=27 b=1170 intersections [0, 1, 2, 3]: {0, 3} -> srg(1170, 350, 115, 100)
+sha256 af09ca5a4f6564b35dfc819b199df67af088154cf67b131bd6087d26ec677b30
+derived design at point 28 has 1170 blocks; equal to ours under the map: True
+intersection relations 0,1,2,3 form a 4-class association scheme: False
+ALL CHECKS PASSED

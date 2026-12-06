@@ -1,0 +1,17 @@
+n=1170 vertex=0 orbit=117 clique bound=41 four-cliques=278483 exact=12
+n=1170 vertex=2 orbit=702 clique bound=40 four-cliques=279079 exact=12
+n=1170 vertex=9 orbit=351 clique bound=39 four-cliques=279201 exact=12
+n=12972 vertex=0 orbit=1081 clique bound=72 four-cliques=2265898 exact=21
+n=12972 vertex=4 orbit=1081 clique bound=70 four-cliques=2280158 exact=21
+n=12972 vertex=5 orbit=1081 clique bound=68 four-cliques=2280372 exact=21
+n=12972 vertex=6 orbit=1081 clique bound=69 four-cliques=2265250 exact=21
+n=12972 vertex=9 orbit=1081 clique bound=70 four-cliques=2265780 exact=21
+n=12972 vertex=11 orbit=1081 clique bound=70 four-cliques=2280518 exact=21
+n=12972 vertex=15 orbit=1081 clique bound=69 four-cliques=2268300 exact=21
+n=12972 vertex=21 orbit=1081 clique bound=68 four-cliques=2265620 exact=21
+n=12972 vertex=25 orbit=1081 clique bound=69 four-cliques=2266134 exact=21
+n=12972 vertex=32 orbit=1081 clique bound=70 four-cliques=2265830 exact=21
+n=12972 vertex=37 orbit=1081 clique bound=69 four-cliques=2267652 exact=21
+n=12972 vertex=57 orbit=1081 clique bound=71 four-cliques=2267804 exact=21
+Rooted refinement: 25 classes, then 12432 (11892 singletons), then 12972.
+EXIT 0

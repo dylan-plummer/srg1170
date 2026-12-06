@@ -1,0 +1,9 @@
+The contents of this repository (the note, the programs and the data) are released under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0). The full legal code is in LICENSE-CC-BY-4.0.txt
+(https://creativecommons.org/licenses/by/4.0/legalcode).
+
+The Steiner 5-design files of Kiermaier, Krcadinac and Wassermann (doi:10.5281/zenodo.17153238) used by code/known_designs.py and
+code/check_kkw.py are not included; download them from that record.
+
+Not covered: `data/brouwer_table_snapshot.csv` is a snapshot of A. E. Brouwer's table of strongly regular graph parameters
+(https://aeb.win.tue.nl/graphs/srg/), included as data for reference (used by code/sections_12972.py); it remains his.

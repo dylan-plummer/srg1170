@@ -1,0 +1,4 @@
+1. 4-(27,6,1): all 17550 four-subsets covered exactly once
+2. T = 13Q: T^2 = 455 T, T1 = 0, rank Q = tr(Q)/35 = 324
+3. 13A = T - 130I + 4J
+4. A^2 = 250I + 15A + 100J; complement srg(1170,819,568,585); both graph6 files match
