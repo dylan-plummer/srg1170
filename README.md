@@ -44,10 +44,13 @@ The result is srg(12972,1190,199,100), with h(j) = j(j−6)/2 and eigenvalues 10
   - Eight more sets: one at 899, a known row, and seven beyond the table (4899, 6150, 7735, 9010, 10494, 12972,
     15875). For these we do not know whether designs with the required intersection numbers exist.
 - **All λ** (`code/screen_all_lambda.py`). The quadratic does not depend on λ, so the design equations fix λ.
-  For v ≤ 300 and any number of blocks, it adds four parameter sets, and we know no design for any of them:
-  - 4-(47,23,4725) with intersection numbers {8,14}/{11}, which would give srg(95175,32384,11908,10560);
-  - 4-(191,95,404271);
-  - v = 199 and v = 287, two more members of the family that also contains 899, 4899 and 15875.
+  For v ≤ 300 and any number of blocks, it adds four parameter sets:
+  - 4-(47,23,4725) with intersection numbers {8,14}/{11}, and 4-(191,95,404271). **Neither design exists.**
+    The forced inner distribution fails Delsarte's inequalities in J(v,k): entries 5 and 6 of aQ are negative
+    (`code/delsarte_check.py`, `logs/delsarte_check.log`). Anton Kovaľ pointed this out for v = 47.
+  - v = 199 and v = 287, two more members of the family that also contains 899, 4899 and 15875. We know no
+    design for either.
+- **Delsarte check.** Every other parameter set in the two screens passes the Delsarte inequalities.
 - **That family**, for even m ≥ 4: v = 2m²−1, k = m²−1, b = v(v−2), intersection numbers
   (m²−2)/2 + {−m/2, 0, m/2}, eigenvalues m²−2 and −m². These are the parameters of two-graph descendants.
 - **6-designs** with cubic level sets: none, up to b ≤ 100000 (724 parameter sets).
